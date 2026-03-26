@@ -1,0 +1,31 @@
+name: Claude Developer Assistant
+
+on:
+  issues:
+    types: [opened, edited]
+  pull_request:
+    types: [opened, synchronize]
+  issue_comment:
+    types: [created]
+
+jobs:
+  claude_dev:
+    if: contains(github.event.comment.body, '@claude') || github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Claude AI Action
+        uses: anthropic/claude-action@v1
+        with:
+          anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
+          model: "claude-3-5-sonnet-latest"
+          # Arahan khusus untuk bisnes Wildan
+          system-prompt: |
+            You are a Full-Stack Senior Laravel Developer for Cavan Barbershop and an AI Startup.
+            Follow these rules:
+            1. Coding style: Laravel 11, Tailwind CSS, Livewire.
+            2. Language: Support Malay and English.
+            3. Context: Mobile-first, light-yellowish beige theme, membership system with digital stamps.
+            4. Security: Never expose PINs or API keys.
